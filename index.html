@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polyhedral Unfolding Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geometry.js"></script>
+  <script defer src="viewer.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Polyhedral Unfolding Explorer</h1>
+    <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+  <section class="controls" aria-label="Unfolding settings">
+    <label>Polyhedron<select id="solid"></select></label>
+    <label>Method<select id="method">
+      <option value="bfs">Breadth-first search</option>
+      <option value="dfs">Depth-first search</option>
+      <option value="steepest">Steepest edge</option>
+    </select></label>
+    <label id="graph-field">Traversal graph<select id="graph">
+      <option value="cut">Vertices · cut tree</option>
+      <option value="keep">Faces · keep tree</option>
+    </select></label>
+    <label id="root-field"><span id="root-label">Starting vertex</span><select id="root"></select></label>
+    <div id="direction" hidden>
+      <label>Azimuth <input id="azimuth" type="number" step="1" value="35"></label>
+      <label>Elevation <input id="elevation" type="number" min="-90" max="90" step="1" value="25"></label>
+      <span class="hint">Degrees</span>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="card">
+      <div class="card-head"><h2>3D unfolding</h2><button id="reset" type="button">Reset view</button></div>
+      <div class="stage"><canvas id="animation" tabindex="0" aria-label="Interactive 3D unfolding"></canvas></div>
+      <div class="playback">
+        <button id="play" type="button">Play</button>
+        <label for="progress">Unfolding</label>
+        <input id="progress" type="range" min="0" max="1000" value="0">
+        <output id="percent" for="progress">0%</output>
+      </div>
+      <p class="hint">Drag to rotate · Scroll to zoom · Arrow keys to rotate</p>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Flat layout</h2><label class="toggle"><input id="overlap" type="checkbox" checked> Highlight overlaps</label></div>
+      <div class="stage" id="net"></div>
+      <div class="card-foot">
+        <span id="overlap-status" role="status"></span>
+        <div class="export"><button id="svg" type="button">SVG</button><button id="png" type="button">PNG</button></div>
+      </div>
+    </section>
+    <section class="card tree">
+      <div class="card-head"><h2>Cut tree</h2><span id="tree-count"></span></div>
+      <div class="stage"><canvas id="tree" tabindex="0" aria-label="Full cut tree on the folded solid"></canvas></div>
+      <p class="hint"><span class="cut-swatch"></span> Cut edges, including hidden edges · Drag to rotate</p>
+    </section>
+  </div>
+  <p id="message" role="status"></p>
+</main>
+</body>
+</html>
